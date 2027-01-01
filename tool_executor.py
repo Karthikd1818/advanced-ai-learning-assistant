@@ -1,5 +1,17 @@
+
 import json
 from tools import tool_registry
+
+
+# Define expected arguments for each tool
+tool_arguments = {
+    "add": ["a", "b"],
+    "subtract": ["a", "b"],
+    "multiply": ["a", "b"],
+    "divide": ["a", "b"],
+    "get_weather": ["city"]
+}
+
 
 def execute_tool(tool_call):
 
@@ -18,9 +30,10 @@ def execute_tool(tool_call):
         if not isinstance(arguments, dict):
             raise ValueError("Arguments must be a dictionary")
 
-        # Check required arguments
-        required_arguments = ["a", "b"]
+        # Get expected arguments for selected tool
+        required_arguments = tool_arguments[tool_name]
 
+        # Check missing arguments
         for arg in required_arguments:
             if arg not in arguments:
                 raise ValueError(f"Missing argument: {arg}")
@@ -29,11 +42,24 @@ def execute_tool(tool_call):
         if set(arguments.keys()) != set(required_arguments):
             raise ValueError("Unexpected arguments provided")
 
-        # Check data types
-        for value in arguments.values():
-            if isinstance(value, bool) or not isinstance(value, (int, float)):
-                raise ValueError("Arguments must be numbers")
+        # Validate calculator arguments
+        if tool_name in ["add", "subtract", "multiply", "divide"]:
 
+            for value in arguments.values():
+
+                if isinstance(value, bool) or not isinstance(value, (int, float)):
+                    raise ValueError("Arguments must be numbers")
+
+        # Validate weather argument
+        elif tool_name == "get_weather":
+
+            if not isinstance(arguments["city"], str):
+                raise ValueError("City must be a string")
+
+            if not arguments["city"].strip():
+                raise ValueError("City cannot be empty")
+
+        # Execute selected tool
         function = tool_registry[tool_name]
 
         result = function(**arguments)

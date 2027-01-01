@@ -1,7 +1,35 @@
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Python environments
 venv/
 myvenv/
 .venv/
+
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+
+# Frontend dependencies
+node_modules/
+frontend/node_modules/
+
+# Build files
+dist/
+build/
+tinyasr/target/
+
+# TinyASR unused compressed models
+tinyasr/models/*.gz
+
+# Streamlit secrets
 .streamlit/secrets.toml
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

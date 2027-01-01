@@ -1,165 +1,247 @@
-# 🤖 Advanced AI Learning Assistant
+# AI Learning Assistant 2.0 🤖
 
-An AI-powered learning assistant built using **Python, Groq LLM, and Streamlit**. This project demonstrates how to build an LLM-powered application with conversational memory, streaming responses, and tool calling.
+An intelligent AI-powered learning assistant built using **React, Tailwind CSS, FastAPI, and Python**.
 
-## 🚀 Features
+AI Learning Assistant 2.0 combines conversational AI, tool execution, mathematical calculations, real-time weather information, and multilingual voice interaction in a modern chatbot interface.
 
-- **AI-powered conversations:** Interact with an LLM using natural language.
-- **Multi-turn conversations:** Maintain chat history across multiple messages.
-- **Streaming responses:** Display AI responses as they are generated.
-- **Tool calling:** Allow the AI to invoke Python functions when required.
-- **Multiple calculator tools:** Addition, subtraction, multiplication, and division.
-- **Error handling:** Handle API failures and invalid tool execution.
-- **Interactive UI:** Chat with the assistant through a Streamlit interface.
+The project integrates a Python-based AI engine with a React frontend through a FastAPI backend.
 
-## 🛠️ Tech Stack
+## 📸 Project Preview
 
-- Python
-- Groq API
-- OpenAI-compatible Chat Completions API
-- Streamlit
-- python-dotenv
+<!-- Add your project screenshot here -->
+![AI Learning Assistant 2.0](screenshots/project-preview.png)
 
-## 🏗️ Project Structure
+![Tool Calling](screenshots/Tool_calling.png)
+
+![External_API_calling](screenshots/External_weather_api.png)
+
+![Available Languages](screenshots/Available_languages.png)
+
+![English chat](screenshots/English_chat.png)
+
+![Tamil chat](screenshots/Tamil_chat.png)
+
+## ✨ Features
+
+- **AI-Powered Chatbot:** Interact with an AI assistant using natural language.
+- **LLM Integration:** Generate intelligent responses using Groq.
+- **Tool Calling:** Automatically execute supported tools based on user requests.
+- **Smart Calculator:** Perform mathematical calculations using a secure Python AST-based expression evaluator.
+- **Weather Information:** Retrieve weather information using the Open-Meteo API.
+- **Voice Assistant:** Convert spoken input into text using local TinyASR models.
+- **Multilingual Speech Recognition:** Supports English and Tamil voice input.
+- **Execution Time Tracking:** Display individual tool execution times in the chat interface.
+- **Modern User Interface:** Responsive chatbot interface built with React and Tailwind CSS.
+- **Conversation History:** Maintain conversational context across messages.
+
+## 🏗️ System Architecture
+
+The application follows a frontend-backend architecture:
 
 ```text
-advanced-ai-learning-assistant/
+             USER
+               |
+               v
+       React Frontend
+        (Tailwind CSS)
+               |
+               v
+         FastAPI Backend
+               |
+               v
+       Python AI Engine
+               |
+       +-------+-------+
+       |       |       |
+       v       v       v
+      LLM   Calculator Weather
+       |
+       v
+    Tool Executor
+
+Voice Input
+     |
+     v
+  TinyASR
+     |
+     v
+ Transcribed Text
+     |
+     v
+  AI Assistant
+```
+
+## 🛠️ Technologies Used
+
+### Frontend
+- React
+- JavaScript
+- Tailwind CSS
+- Vite
+- Lucide React
+
+### Backend
+- Python
+- FastAPI
+- Uvicorn
+- Pydantic
+
+### AI & Machine Learning
+- Groq API
+- Large Language Models (LLMs)
+- Function Calling / Tool Calling
+- TinyASR
+- Python AST
+
+### External Services
+- Open-Meteo Weather API
+
+## 📂 Project Structure
+
+```text
+advanced_ai_learning_assistant/
 │
-├── app.py
-├── main.py
+├── backend/
+│   └── main.py
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   └── lib/
+│   │       └── api.js
+│   ├── package.json
+│   └── vite.config.js
+│
+├── tinyasr/
+│
 ├── agent.py
 ├── llm_service.py
 ├── conversation.py
 ├── tools.py
 ├── tool_executor.py
-├── requirements.txt
-├── test_chat_agent.py
-├── test_streaming_tools.py
+├── weather_api.py
+├── tinyasr_engine.py
+│
+├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
 ## ⚙️ Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Karthikd1818/advanced-ai-learning-assistant.git
-```
+git clone https://github.com/YOUR_USERNAME/advanced-ai-learning-assistant.git
 
-### 2. Navigate to the project directory
-
-```bash
 cd advanced-ai-learning-assistant
 ```
 
-### 3. Create a virtual environment
+### 2. Create a Python Virtual Environment
 
 ```bash
-python -m venv venv
+python -m venv myvenv
 ```
 
-Activate it:
-
-**Windows:**
-```bash
-venv\Scripts\activate
-```
-
-**macOS / Linux:**
-```bash
-source venv/bin/activate
-```
-
-### 4. Install dependencies
+Activate it on Windows:
 
 ```bash
-pip install -r requirements.txt
+myvenv\Scripts\activate
 ```
 
-### 5. Configure the Groq API key
+### 3. Install Backend Dependencies
 
-Create a `.env` file in the project root directory.
+```bash
+python -m pip install -r backend/requirements.txt
+```
 
-Add your API key:
+### 4. Configure Environment Variables
+
+Create a `.env` file in the project root:
 
 ```env
 API_KEY=your_groq_api_key
 ```
 
-Get your API key from [Groq Console](https://console.groq.com/).
+Never commit your actual API key or `.env` file to GitHub.
 
-**Important:** Never upload your `.env` file or expose your API key publicly.
+### 5. Start the Backend
 
-### 6. Run the application
+From the project root:
 
 ```bash
-streamlit run app.py
+python -m uvicorn backend.main:app --reload
 ```
 
-The application will open in your browser.
+Backend URL:
 
-## 🖥️ Application Screenshots
+```text
+http://127.0.0.1:8000
+```
 
-### Chatbot Interface
+API documentation:
 
-![Chatbot Interface](screenshots/home.png)
+```text
+http://127.0.0.1:8000/docs
+```
 
-### AI Conversation and Tool Calling
+### 6. Install Frontend Dependencies
 
-![Tool Calling Demo](screenshots/tool-calling.png)
+Open another terminal:
 
-![Tool calling Demo 2](screenshots/tool-calling2.png)
+```bash
+cd frontend
+npm install
+```
 
-*Add your screenshots inside a folder named `screenshots` and use the filenames shown above.*
+### 7. Start the Frontend
 
-## 🧠 How It Works
+```bash
+npm run dev
+```
 
-The application follows an agent-based architecture:
+Open the application:
 
-1. The user submits a question through the Streamlit interface.
-2. The agent sends the conversation to the Groq LLM.
-3. The LLM generates a response or requests a tool.
-4. The tool executor identifies and executes the requested Python function.
-5. The tool result is returned to the LLM.
-6. The assistant generates the final response and displays it to the user.
+```text
+http://localhost:5173
+```
 
-## 🔧 Available Tools
+## 🔌 API Endpoints
 
-| Tool | Description |
-|---|---|
-| Addition | Adds two numbers |
-| Subtraction | Subtracts two numbers |
-| Multiplication | Multiplies two numbers |
-| Division | Divides two numbers with zero-division protection |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check backend status |
+| POST | `/api/chat` | Send messages to the AI assistant |
+| POST | `/api/transcribe` | Convert voice recordings into text |
 
-## 🎯 Learning Objectives
+## 🎯 What I Learned
 
-This project helped me explore and implement:
+Through this project, I explored and implemented:
 
-- LLM API integration
-- Prompt and conversation management
-- Multi-turn chatbot development
-- Streaming LLM responses
-- Function and tool calling
-- Tool execution and validation
-- Agent-based application architecture
-- Building an interactive AI application with Streamlit
+- Integrating LLMs into Python applications.
+- Building AI agents with tool-calling capabilities.
+- Designing and executing tools using Python.
+- Connecting React applications with FastAPI.
+- Developing REST APIs.
+- Implementing voice input and speech recognition.
+- Managing asynchronous frontend interactions.
+- Integrating external APIs.
+- Measuring tool execution performance.
+- Building a complete AI application with a modern frontend.
 
-## 🔮 Future Improvements
+## 🔮 Future Scope
 
-- Integrate external APIs as additional tools.
-- Add Retrieval-Augmented Generation (RAG).
-- Improve conversation persistence.
-- Deploy the application for public access.
+This project represents my practical exploration of LLM engineering and agentic AI development.
 
 ## 👨‍💻 Author
 
 **Karthik D**
 
-- GitHub: [Karthikd1818](https://github.com/Karthikd1818)
-- LinkedIn: [Karthik](https://www.linkedin.com/in/karthik02052005/)
+B.Tech Information Technology
+
+- GitHub: https://github.com/Karthikd1818
+- LinkedIn: https://linkedin.com/in/karthik02052005
 
 ---
 
-⭐ If you find this project interesting, feel free to explore the repository and share your feedback!
+⭐ If you find this project interesting, consider giving the repository a star!

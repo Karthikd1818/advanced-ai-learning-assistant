@@ -1,3 +1,4 @@
+from weather_api import get_weather
 
 def add(a, b):
     return a + b
@@ -23,7 +24,8 @@ tool_registry = {
     "add": add,
     "subtract": subtract,
     "multiply": multiply,
-    "divide": divide
+    "divide": divide,
+    "get_weather": get_weather
 }
 
 
@@ -87,5 +89,26 @@ available_tools = [
                 "required": ["a", "b"]
             }
         }
+    },
+    {
+    "type": "function",
+    "function": {
+        "name": "get_weather",
+        "description": (
+            "Get current weather information for a city. "
+            "Use this tool when the user asks about weather, "
+            "temperature, humidity or wind conditions."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "city": {
+                    "type": "string",
+                    "description": "Name of the city"
+                }
+            },
+            "required": ["city"]
+        }
     }
+}
 ]
